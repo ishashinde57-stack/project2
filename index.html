@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <h1>🌤️ Weather Dashboard</h1>
+            <p>Get real-time weather information for any city</p>
+        </header>
+
+        <!-- Search Section -->
+        <div class="search-container">
+            <input 
+                type="text" 
+                id="cityInput" 
+                placeholder="Enter city name (e.g., Mumbai, London)" 
+                aria-label="City name input"
+            >
+            <button id="searchBtn" aria-label="Search weather">
+                Search
+            </button>
+        </div>
+
+        <!-- Error Message Display -->
+        <div id="errorMessage" class="error-message"></div>
+
+        <!-- Weather Display Section -->
+        <div id="weatherDisplay" class="weather-display hidden">
+            <div class="weather-header">
+                <h2 id="cityName"></h2>
+                <img id="weatherIcon" alt="Weather icon">
+            </div>
+            
+            <div class="weather-info">
+                <div class="info-card">
+                    <span class="label">Temperature</span>
+                    <span class="value" id="temperature"></span>
+                </div>
+                
+                <div class="info-card">
+                    <span class="label">Feels Like</span>
+                    <span class="value" id="feelsLike"></span>
+                </div>
+                
+                <div class="info-card">
+                    <span class="label">Humidity</span>
+                    <span class="value" id="humidity"></span>
+                </div>
+                
+                <div class="info-card">
+                    <span class="label">Weather</span>
+                    <span class="value" id="description"></span>
+                </div>
+                
+                <div class="info-card">
+                    <span class="label">Wind Speed</span>
+                    <span class="value" id="windSpeed"></span>
+                </div>
+                
+                <div class="info-card">
+                    <span class="label">Pressure</span>
+                    <span class="value" id="pressure"></span>
+                </div>
+            </div>
+
+            <!-- Google Map Section (optional) -->
+            <div id="mapContainer" class="map-container">
+                <h3>Location Map</h3>
+                <div id="map"></div>
+            </div>
+        </div>
+
+        <!-- Recent Searches Section -->
+        <div id="recentSearches" class="recent-searches hidden">
+            <h3>Recent Searches</h3>
+            <div id="searchesList" class="searches-list"></div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="loading-spinner hidden">
+            <div class="spinner"></div>
+            <p>Fetching weather data...</p>
+        </div>
+    </div>
+
+    <!-- Link to JavaScript file -->
+    <script src="script.js"></script>
+    
+    <!-- Google Maps API - Replace YOUR_GOOGLE_MAPS_API_KEY with your actual key -->
+    <script async defer
+        src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&callback=initMap">
+    </script>
+</body>
+</html>
